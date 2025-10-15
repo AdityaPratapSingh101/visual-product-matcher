@@ -88,12 +88,21 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen" style={{
-      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%)',
-      backgroundSize: '400% 400%',
-      animation: 'gradient 15s ease infinite'
-    }}>
-      {/* Animated Background */}
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Dynamic Background */}
+      <div className="fixed inset-0 z-0" style={{
+        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%)',
+        backgroundSize: '400% 400%',
+        animation: 'gradient 15s ease infinite'
+      }}>
+        {/* Background Decorative Elements */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute -top-20 -left-20 w-60 h-60 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+          <div className="absolute top-40 right-20 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+          <div className="absolute -bottom-20 left-1/2 w-80 h-80 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+        </div>
+      </div>
+
       <style>{`
         @keyframes gradient {
           0% { background-position: 0% 50%; }
@@ -108,22 +117,43 @@ function App() {
           0%, 100% { opacity: 1; }
           50% { opacity: 0.5; }
         }
+        @keyframes blob {
+          0% { transform: translate(0, 0) scale(1); }
+          33% { transform: translate(30px, -50px) scale(1.1); }
+          66% { transform: translate(-20px, 20px) scale(0.9); }
+          100% { transform: translate(0, 0) scale(1); }
+        }
+        .animate-blob {
+          animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+          animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+          animation-delay: 4s;
+        }
       `}</style>
 
       {/* Header */}
       <header className="backdrop-blur-xl bg-white/10 shadow-2xl sticky top-0 z-50 border-b border-white/20">
         <div className="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-center gap-4 mb-3">
-            <div className="bg-white/20 backdrop-blur-sm p-3 rounded-2xl shadow-lg" style={{ animation: 'float 3s ease-in-out infinite' }}>
-              <span className="text-5xl">🔍</span>
+          <div className="flex flex-col items-center justify-center gap-4 mb-3">
+            <div className="flex items-center gap-4 relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-600/20 to-blue-600/20 blur-3xl"></div>
+              <div className="bg-gradient-to-br from-purple-500/20 to-blue-500/20 backdrop-blur-sm p-4 rounded-3xl shadow-2xl ring-1 ring-white/20" style={{ animation: 'float 3s ease-in-out infinite' }}>
+                <span className="text-6xl filter drop-shadow-2xl">🔍</span>
+              </div>
+              <h1 className="text-4xl sm:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-200 to-white animate-text relative z-10">
+                Visual Product Matcher
+              </h1>
             </div>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-white drop-shadow-2xl">
-              Visual Product Matcher
-            </h1>
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-600/20 to-blue-600/20 blur-xl -z-10"></div>
+              <p className="text-center text-white/90 text-lg sm:text-xl font-semibold drop-shadow-lg tracking-wide px-6 py-2 rounded-full backdrop-blur-sm bg-white/5 border border-white/10">
+                ✨ AI-Powered Image Recognition <span className="mx-3">•</span> Find Similar Products Instantly
+              </p>
+            </div>
           </div>
-          <p className="text-center text-white/90 text-base sm:text-lg font-medium drop-shadow-lg">
-            ✨ AI-Powered Image Recognition • Find Similar Products Instantly
-          </p>
         </div>
       </header>
 
@@ -137,13 +167,15 @@ function App() {
                 onDragOver={handleDragOver}
                 onDragLeave={handleDragLeave}
                 onDrop={handleDrop}
-                className={`border-4 border-dashed rounded-2xl p-12 text-center transition-all duration-500 cursor-pointer relative overflow-hidden ${
+                className={`border-4 border-dashed rounded-3xl p-12 text-center transition-all duration-500 cursor-pointer relative overflow-hidden group ${
                   isDragging
-                    ? "border-purple-500 bg-purple-50 scale-105 shadow-2xl"
-                    : "border-gray-300 hover:border-purple-400 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+                    ? "border-purple-500 bg-purple-50/95 scale-105 shadow-2xl"
+                    : "border-gray-300 hover:border-purple-400 hover:bg-gradient-to-br hover:from-purple-50/90 hover:to-blue-50/90"
                 }`}
                 onClick={() => fileInputRef.current?.click()}
               >
+                {/* Background Glow Effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 via-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -335,20 +367,23 @@ function App() {
               {results.map((item, idx) => (
                 <div
                   key={idx}
-                  className="backdrop-blur-xl bg-white/95 rounded-2xl shadow-2xl hover:shadow-purple-500/50 transition-all duration-500 overflow-hidden group transform hover:-translate-y-4 hover:scale-105 animate-slideUp border-2 border-white/50"
+                  className="backdrop-blur-xl bg-white/95 rounded-3xl shadow-2xl hover:shadow-purple-500/50 transition-all duration-500 overflow-hidden group transform hover:-translate-y-4 hover:scale-105 animate-slideUp border-2 border-white/50"
                   style={{ animationDelay: `${idx * 0.1}s` }}
                 >
+                  {/* Card Glow Effect */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 via-blue-500/20 to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 blur-xl"></div>
+                  
                   <div className="relative overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-br from-purple-600/20 to-blue-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
+                    <div className="absolute inset-0 bg-gradient-to-br from-purple-600/30 to-blue-600/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 mix-blend-overlay"></div>
                     <img
                       src={item.product.image}
                       alt={item.product.name}
                       className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-125 group-hover:rotate-2"
                     />
                     <div className="absolute top-4 right-4 z-20">
-                      <div className="bg-gradient-to-br from-purple-600 to-blue-600 backdrop-blur-sm rounded-2xl px-4 py-2 shadow-2xl transform group-hover:scale-125 transition-transform duration-300">
+                      <div className="bg-gradient-to-br from-purple-600 to-blue-600 backdrop-blur-sm rounded-2xl px-4 py-2 shadow-2xl transform group-hover:scale-125 transition-transform duration-300 border border-white/20">
                         <p className="text-base font-extrabold text-white flex items-center gap-1">
-                          <span className="text-xl">🎯</span>
+                          <span className="text-xl filter drop-shadow-lg">🎯</span>
                           {(item.similarity * 100).toFixed(0)}%
                         </p>
                       </div>
@@ -403,26 +438,33 @@ function App() {
       </main>
 
       {/* Footer */}
-      <footer className="backdrop-blur-xl bg-white/10 border-t-2 border-white/20 mt-20 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center gap-4">
-           
-            <div className="flex items-center gap-6 text-white/80 text-sm">
-              <span className="flex items-center gap-2">
-                <span className="text-lg">⚛️</span> React
-              </span>
-              <span>•</span>
-              <span className="flex items-center gap-2">
-                <span className="text-lg">🐍</span> Flask
-              </span>
-              <span>•</span>
-              <span className="flex items-center gap-2">
-                <span className="text-lg">🎨</span> Tailwind CSS
-              </span>
+      <footer className="backdrop-blur-xl bg-white/10 border-t border-white/20 mt-20 py-8 relative">
+        <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 via-blue-500/5 to-purple-500/5"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="flex flex-col items-center gap-6">
+            <div className="flex items-center gap-8 text-white/90 text-sm">
+              <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-colors duration-300">
+                <span className="text-xl filter drop-shadow-lg">⚛️</span>
+                <span className="font-medium">React</span>
+              </div>
+              <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-colors duration-300">
+                <span className="text-xl filter drop-shadow-lg">🐍</span>
+                <span className="font-medium">Flask</span>
+              </div>
+              <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-colors duration-300">
+                <span className="text-xl filter drop-shadow-lg">🎨</span>
+                <span className="font-medium">Tailwind CSS</span>
+              </div>
             </div>
-            <p className="text-white/60 text-xs">
-              © 2025 Visual Product Matcher • AI-Powered Image Recognition
-            </p>
+            <div className="text-center">
+              <p className="text-white/70 text-sm font-medium">
+                © 2025 Visual Product Matcher
+                <span className="mx-2">•</span>
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400">
+                  AI-Powered Image Recognition
+                </span>
+              </p>
+            </div>
           </div>
         </div>
       </footer>
